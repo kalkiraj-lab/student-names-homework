@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homework - Student Names Sorter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">HOMEWORK</span>
+      <h1>Student Names Sorter &amp; Duplicate Remover</h1>
+      <p>Enter 10 student names (with repeats) to view them sorted and see unique names using Set logic.</p>
+    </header>
+
+    <div class="input-section">
+      <label for="namesInput">Student Names (comma-separated):</label>
+      <textarea id="namesInput" rows="3">Kalkiraj, Sangeetha, Kalkiraj, Sangeetha, Luxmytharan, Thasvanthy, Jeyabirunthan, Krishnasamy, Kirisambal, Krishnasamy</textarea>
+      <button id="sortBtn" onclick="processNames()">Sort &amp; Remove Duplicates</button>
+    </div>
+
+    <div class="results-grid">
+      <div class="card">
+        <h3>1. Sorted Names (All)</h3>
+        <ul id="sortedList"></ul>
+      </div>
+      <div class="card">
+        <h3>2. Unique Names (Sorted Set)</h3>
+        <ul id="uniqueList"></ul>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      Total Names: <strong id="totalCount">10</strong> | 
+      Unique Names: <strong id="uniqueCount">7</strong> | 
+      Duplicates Removed: <strong id="dupCount">3</strong>
+    </div>
+  </div>
+
+  <script>
+    function processNames() {
+      const input = document.getElementById("namesInput").value;
+      const names = input.split(",").map(name => name.trim()).filter(name => name !== "");
+
+      const sortedNames = [...names].sort((a, b) => a.localeCompare(b));
+      const uniqueNames = [...new Set(names)].sort((a, b) => a.localeCompare(b));
+
+      const sortedListEl = document.getElementById("sortedList");
+      const uniqueListEl = document.getElementById("uniqueList");
+
+      sortedListEl.innerHTML = sortedNames.map(name => `<li>${name}</li>`).join("");
+      uniqueListEl.innerHTML = uniqueNames.map(name => `<li>${name}</li>`).join("");
+
+      document.getElementById("totalCount").textContent = names.length;
+      document.getElementById("uniqueCount").textContent = uniqueNames.length;
+      document.getElementById("dupCount").textContent = names.length - uniqueNames.length;
+    }
+
+    window.onload = processNames;
+  </script>
+</body>
+</html>
